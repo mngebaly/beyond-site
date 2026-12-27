@@ -1,0 +1,82 @@
+# Writes index.html (support) and privacy.html. Run: python3 make.py
+MAIL = 'mohamed1.naguib@gmail.com'
+UPDATED = '27 December 2026'
+def page(file, title, about, body):
+    nav = ''.join(f'<a href="{h}"{" aria-current=page" if h == file or (h == "./" and file == "index.html") else ""}>{t}</a>' for h, t in (('./', 'Support'), ('privacy.html', 'Privacy')))
+    open(file, 'w').write(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title><meta name="description" content="{about}"><link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css"></head>
+<body><div class="in"><nav><a href="./"><img src="icon.png" alt="Beyond.me"></a>{nav}</nav>
+<main>
+{body.strip()}
+</main></div></body></html>
+''')
+mail = f'<a href="mailto:{MAIL}">{MAIL}</a>'
+def ask(q, a): return f'<details><summary>{q}</summary><p>{a}</p></details>'
+
+page('index.html', 'Beyond.me support', 'Help with Beyond.me, guided pauses for the working day.', f'''
+<h1>How can we help?</h1>
+<p>Beyond.me gives you short guided pauses for the working day. Write to us with a question, a problem or an idea.</p>
+<p><a class="mail" href="mailto:{MAIL}?subject=Beyond.me">{MAIL}</a></p>
+<p class="note">If something went wrong, tell us which iPhone you have and what you were doing.</p>
+
+<h2>Sessions</h2>
+{ask('How long is a session?', 'From 3 to 10 minutes. Quick reset starts a 3-minute pause straight away.')}
+{ask('Can I change the background sound?', 'Yes. Tap the sound button during a session to choose another sound, change how loud it is, or turn it off.')}
+{ask('Does it keep playing when I lock my phone?', 'Yes. If it stops, please write to us.')}
+{ask('Can I listen without internet?', 'A recording is saved on your phone after it has played once. New ones need a connection.')}
+{ask('Is the voice a real person?', 'No. Be is an AI voice. We say so in the app too.')}
+
+<h2>Your subscription</h2>
+{ask('How do I cancel?', 'On your iPhone, open Settings, tap your name, then Subscriptions, then Beyond.me. Cancel at least a day before it renews. Deleting the app or your account does not cancel it.')}
+{ask('I paid, but it is still locked', 'Sign in with the same Beyond.me account, open the subscription page and tap Restore purchase.')}
+{ask('How do I get a refund?', 'Apple handles payments and refunds. Ask at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.')}
+
+<h2>Your account</h2>
+{ask('How do I delete my account?', 'In the app, open your account and tap Delete account. Your account, log and work week are deleted. Cancel your subscription separately.')}
+{ask('What do you know about me?', 'Our <a href="privacy.html">privacy page</a> lists everything.')}
+
+<h2>When you need more than a pause</h2>
+<p>Beyond.me is for everyday work stress. It is not medical care. If stress is affecting your health, please talk to a doctor. If you may be in danger, call your local emergency number now.</p>
+''')
+
+page('privacy.html', 'Beyond.me privacy', 'What Beyond.me keeps, where it is kept and how to delete it.', f'''
+<h1>Your privacy</h1>
+<p class="note">Last updated: {UPDATED}</p>
+<p>Beyond.me keeps only what it needs to work. There are no ads, no tracking and no analytics, and we do not sell your information.</p>
+
+<h2>What stays on your phone</h2>
+<p>Your settings, the list of recordings you have heard, and the recordings saved for listening again. Without an account, your log also stays on your phone only.</p>
+
+<h2>What your account keeps</h2>
+<ul>
+<li><b>Your email address</b>, from Sign in with Apple. If you choose Hide My Email, we only see Apple’s private address.</li>
+<li><b>Your first name</b>, if you give one. It is used to greet you.</li>
+<li><b>Your log:</b> the date, topic and length of each session, and how you felt and your note if you add them. Both are optional.</li>
+<li><b>Your work week:</b> the days you have done.</li>
+<li><b>Your free pause:</b> when you started it and its topic.</li>
+<li><b>Your subscription:</b> Apple’s numbers for the purchase, when it ends, and whether it was refunded. We never see your card.</li>
+</ul>
+<p>We use this to run the app, to show you your own log on any phone you sign in on, and to open what you have paid for. How you feel and what you write are personal. We use them only to show them back to you.</p>
+
+<h2>Where it is kept</h2>
+<p>Account information is kept in a database in Frankfurt, Germany, run for us by <a href="https://supabase.com/privacy">Supabase</a>. Like most online services, Supabase also keeps short technical records of connections, such as your internet (IP) address, for security and to fix problems.</p>
+<p><a href="https://www.apple.com/legal/privacy/">Apple</a> handles signing in and payments. We share your information with nobody else, unless the law requires it.</p>
+
+<h2>What the app never asks for</h2>
+<p>Your location, contacts, photos, camera, microphone or Health data.</p>
+
+<h2>Delete or get your information</h2>
+<p>In the app, open your account and tap <b>Delete account</b>. Your account, name, log and work week are deleted straight away. If you subscribed, we keep Apple’s purchase numbers without your name or email, so that a refund is counted correctly.</p>
+<p>Deleting your account does not cancel your subscription. Do that in your iPhone’s Settings.</p>
+<p>For a copy of your information, a correction or a question, write to {mail}. You can also complain to the data protection authority where you live.</p>
+
+<h2>Emails to us</h2>
+<p>If you write to us, we use your message only to answer you and fix problems. You can ask us to delete it.</p>
+
+<h2>Children</h2>
+<p>Beyond.me is made for working adults. We do not knowingly keep information about children.</p>
+
+<h2>Changes</h2>
+<p>If what we keep changes, we will update this page and its date first.</p>
+''')
