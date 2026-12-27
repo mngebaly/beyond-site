@@ -32,8 +32,13 @@ page('index.html', 'Beyond.me support', 'Help with Beyond.me, guided pauses for 
 {ask('I paid, but it is still locked', 'Sign in with the same Beyond.me account, open the subscription page and tap Restore purchase.')}
 {ask('How do I get a refund?', 'Apple handles payments and refunds. Ask at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.')}
 
+<h2>Friends</h2>
+{ask('How do I add a friend?', 'Open Friends, tap Invite a friend and send them the code. They open Friends in their app, tap I have a code and enter it. A code works once, for 7 days.')}
+{ask('What can a friend see?', 'Your name, how many times you paused this week, your shared goal and the kind words you send. Never your topics, how you felt or your notes.')}
+{ask('How do I stop sharing?', 'Open Friends, choose the person and tap Stop sharing. It ends for both of you.')}
+
 <h2>Your account</h2>
-{ask('How do I delete my account?', 'In the app, open your account and tap Delete account. Your account, log and work week are deleted. Cancel your subscription separately.')}
+{ask('How do I delete my account?', 'In the app, open your account and tap Delete account. Your account, log, work week and friends are deleted. Cancel your subscription separately.')}
 {ask('What do you know about me?', 'Our <a href="privacy.html">privacy page</a> lists everything.')}
 
 <h2>When you need more than a pause</h2>
@@ -56,19 +61,23 @@ page('privacy.html', 'Beyond.me privacy', 'What Beyond.me keeps, where it is kep
 <li><b>Your log:</b> the date, topic and length of each session, and how you felt and your note if you add them. Both are optional.</li>
 <li><b>Your work week:</b> the days you have done.</li>
 <li><b>Your free pause:</b> when you started it and its topic.</li>
+<li><b>Your friends,</b> if you use Friends: who you are connected to, your shared weekly goal, invitations and any kind word that is waiting to be read.</li>
 <li><b>Your subscription:</b> Apple’s numbers for the purchase, when it ends, and whether it was refunded. We never see your card.</li>
 </ul>
 <p>We use this to run the app, to show you your own log on any phone you sign in on, and to open what you have paid for. How you feel and what you write are personal. We use them only to show them back to you.</p>
 
+<h2>What a friend can see</h2>
+<p>Friends is optional. Someone you connect with sees your first name or the name you chose, how many times you paused this week, your shared goal and the kind words you send them. If you invite someone by email, they also see your email address. They never see your topics, how you felt or your notes. You can stop sharing at any time on the Friends page. It ends for both of you straight away.</p>
+
 <h2>Where it is kept</h2>
 <p>Account information is kept in a database in Frankfurt, Germany, run for us by <a href="https://supabase.com/privacy">Supabase</a>. Like most online services, Supabase also keeps short technical records of connections, such as your internet (IP) address, for security and to fix problems.</p>
-<p><a href="https://www.apple.com/legal/privacy/">Apple</a> handles payments. Apple or <a href="https://policies.google.com/privacy">Google</a>, whichever you choose, handles signing in. We share your information with nobody else, unless the law requires it.</p>
+<p><a href="https://www.apple.com/legal/privacy/">Apple</a> handles payments. Apple or <a href="https://policies.google.com/privacy">Google</a>, whichever you choose, handles signing in. Friends you connect with see only what is listed above. We share your information with nobody else, unless the law requires it.</p>
 
 <h2>What the app never asks for</h2>
 <p>Your location, contacts, photos, camera, microphone or Health data.</p>
 
 <h2>Delete or get your information</h2>
-<p>In the app, open your account and tap <b>Delete account</b>. Your account, name, log and work week are deleted straight away. If you subscribed, we keep Apple’s purchase numbers without your name or email, so that a refund is counted correctly.</p>
+<p>In the app, open your account and tap <b>Delete account</b>. Your account, name, log, work week and friends are deleted straight away. If you subscribed, we keep Apple’s purchase numbers without your name or email, so that a refund is counted correctly.</p>
 <p>Deleting your account does not cancel your subscription. Do that in your iPhone’s Settings.</p>
 <p>For a copy of your information, a correction or a question, write to {mail}. You can also complain to the data protection authority where you live.</p>
 
