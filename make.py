@@ -1,6 +1,6 @@
-# Writes index.html (support) and privacy.html. Run: python3 make.py
+# Writes index.html (support), privacy.html and delete.html. Run: python3 make.py
 MAIL = 'mohamed1.naguib@gmail.com'
-UPDATED = '28 December 2026'
+UPDATED = '29 December 2026'
 def page(file, title, about, body):
     nav = ''.join(f'<a href="{h}"{" aria-current=page" if h == file or (h == "./" and file == "index.html") else ""}>{t}</a>' for h, t in (('./', 'Support'), ('privacy.html', 'Privacy')))
     open(file, 'w').write(f'''<!doctype html>
@@ -18,7 +18,7 @@ page('index.html', 'Beyond.me support', 'Help with Beyond.me, guided pauses for 
 <h1>How can we help?</h1>
 <p>Beyond.me gives you short guided pauses for the working day. Write to us with a question, a problem or an idea.</p>
 <p><a class="mail" href="mailto:{MAIL}?subject=Beyond.me">{MAIL}</a></p>
-<p class="note">If something went wrong, tell us which iPhone you have and what you were doing.</p>
+<p class="note">If something went wrong, tell us which phone you have and what you were doing.</p>
 
 <h2>Sessions</h2>
 {ask('How long is a session?', 'From 3 to 10 minutes. Quick reset starts a 3-minute pause straight away.')}
@@ -28,9 +28,9 @@ page('index.html', 'Beyond.me support', 'Help with Beyond.me, guided pauses for 
 {ask('Is the voice a real person?', 'No. Be is an AI voice. We say so in the app too.')}
 
 <h2>Your subscription</h2>
-{ask('How do I cancel?', 'On your iPhone, open Settings, tap your name, then Subscriptions, then Beyond.me. Cancel at least a day before it renews. Deleting the app or your account does not cancel it.')}
+{ask('How do I cancel?', 'On an iPhone, open Settings, tap your name, then Subscriptions, then Beyond.me. On an Android phone, open Google Play, tap your picture, then Payments and subscriptions, then Subscriptions, then Beyond.me. Cancel at least a day before it renews. Deleting the app or your account does not cancel it.')}
 {ask('I paid, but it is still locked', 'Sign in with the same Beyond.me account, open the subscription page and tap Restore purchase.')}
-{ask('How do I get a refund?', 'Apple handles payments and refunds. Ask at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.')}
+{ask('How do I get a refund?', 'The store you paid in handles payments and refunds. For the App Store, ask at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. For Google Play, see <a href="https://support.google.com/googleplay/answer/2479637">Google Play refunds</a>.')}
 
 <h2>Friends</h2>
 {ask('How do I add a friend?', 'Open Friends, tap Invite a friend and send them the link. They tap it and say yes. If they are next to you, tap They are next to me and let them scan the QR code. A link works for one person, for 7 days.')}
@@ -38,7 +38,7 @@ page('index.html', 'Beyond.me support', 'Help with Beyond.me, guided pauses for 
 {ask('How do I stop sharing?', 'Open Friends, tap the person’s name and tap Stop sharing. It ends for both of you.')}
 
 <h2>Your account</h2>
-{ask('How do I delete my account?', 'In the app, open your account and tap Delete account. Your account, log, work week and friends are deleted. Cancel your subscription separately.')}
+{ask('How do I delete my account?', 'In the app, open your account and tap Delete account. If you no longer have the app, see <a href="delete.html">how to delete your account</a>. Cancel your subscription separately.')}
 {ask('What do you know about me?', 'Our <a href="privacy.html">privacy page</a> lists everything.')}
 
 <h2>When you need more than a pause</h2>
@@ -62,7 +62,7 @@ page('privacy.html', 'Beyond.me privacy', 'What Beyond.me keeps, where it is kep
 <li><b>Your work week:</b> the days you have done.</li>
 <li><b>Your free pause:</b> when you started it and its topic.</li>
 <li><b>Your friends,</b> if you use Friends: who you are connected to, your invitations and any kind word that is waiting to be read.</li>
-<li><b>Your subscription:</b> Apple’s numbers for the purchase, when it ends, and whether it was refunded. We never see your card.</li>
+<li><b>Your subscription:</b> which plan it is, when it started and ends, whether it renews, whether a payment failed or was refunded, and the App Store’s number for the purchase or a scrambled copy of Google Play’s. We never see your card.</li>
 </ul>
 <p>We use this to run the app, to show you your own log on any phone you sign in on, and to open what you have paid for. How you feel and what you write are personal. We use them only to show them back to you.</p>
 
@@ -71,14 +71,14 @@ page('privacy.html', 'Beyond.me privacy', 'What Beyond.me keeps, where it is kep
 
 <h2>Where it is kept</h2>
 <p>Account information is kept in a database in Frankfurt, Germany, run for us by <a href="https://supabase.com/privacy">Supabase</a>. Like most online services, Supabase also keeps short technical records of connections, such as your internet (IP) address, for security and to fix problems.</p>
-<p><a href="https://www.apple.com/legal/privacy/">Apple</a> handles payments. Apple or <a href="https://policies.google.com/privacy">Google</a>, whichever you choose, handles signing in. Friends you connect with see only what is listed above. We share your information with nobody else, unless the law requires it.</p>
+<p><a href="https://www.apple.com/legal/privacy/">Apple</a> or <a href="https://policies.google.com/privacy">Google</a> handles payments and signing in, whichever you use. Friends you connect with see only what is listed above. We share your information with nobody else, unless the law requires it.</p>
 
 <h2>What the app never asks for</h2>
-<p>Your location, contacts, photos, camera, microphone or Health data.</p>
+<p>Your location, contacts, photos, camera, microphone or the health data on your phone.</p>
 
 <h2>Delete or get your information</h2>
-<p>In the app, open your account and tap <b>Delete account</b>. Your account, name, log, work week and friends are deleted straight away. If you subscribed, we keep Apple’s purchase numbers without your name or email, so that a refund is counted correctly.</p>
-<p>Deleting your account does not cancel your subscription. Do that in your iPhone’s Settings.</p>
+<p>In the app, open your account and tap <b>Delete account</b>. Your account, name, log, work week and friends are deleted straight away. If you subscribed, we keep the purchase record without your name or email, so that a refund is counted correctly. Without the app, <a href="delete.html">you can ask us to do it</a>.</p>
+<p>Deleting your account does not cancel your subscription. Do that in the App Store or Google Play.</p>
 <p>For a copy of your information, a correction or a question, write to {mail}. You can also complain to the data protection authority where you live.</p>
 
 <h2>Emails to us</h2>
@@ -89,4 +89,22 @@ page('privacy.html', 'Beyond.me privacy', 'What Beyond.me keeps, where it is kep
 
 <h2>Changes</h2>
 <p>If what we keep changes, we will update this page and its date first.</p>
+''')
+
+page('delete.html', 'Delete your Beyond.me account', 'How to delete your Beyond.me account and what is deleted.', f'''
+<h1>Delete your account</h1>
+<h2>In the app</h2>
+<ol>
+<li>Open Beyond.me and tap the round button at the top right.</li>
+<li>Tap <b>Delete account</b>.</li>
+<li>Tap <b>Delete it for good</b>. It happens straight away and cannot be undone.</li>
+</ol>
+<h2>Without the app</h2>
+<p>Write to us from the email address you sign in with. We will delete the account within 30 days and tell you when it is done.</p>
+<p><a class="mail" href="mailto:{MAIL}?subject=Delete%20my%20Beyond.me%20account">{MAIL}</a></p>
+<h2>What is deleted</h2>
+<p>Your account, email address, name, log, feelings, notes, work week, friends, invitations and kind words.</p>
+<h2>What is kept</h2>
+<p>If you subscribed, the purchase record: the plan, its dates and the store’s number for it or a scrambled copy. It no longer has your name, email or account. We keep it without an end date, because a refund can come late.</p>
+<p>Deleting your account does not cancel your subscription. Do that in the App Store or Google Play.</p>
 ''')
